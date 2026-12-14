@@ -1,0 +1,23 @@
+{
+  "name": "auxlink",
+  "version": "1.4.0",
+  "description": "Browser extension and minimal app chooser page that converts copied song links into universal links across Spotify, YouTube Music, Apple Music, and YouTube.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "manifest-v3",
+    "music",
+    "spotify",
+    "apple-music",
+    "youtube-music",
+    "universal-link"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>auxlink</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <!-- Auto-open bar -->
+    <section id="auto-banner" class="notice-bar hidden" aria-live="polite">
+      <div class="notice-top">
+        <span id="auto-banner-text" class="notice-text">Opening default player…</span>
+        <div class="notice-actions">
+          <button type="button" id="auto-web-fallback-btn" class="link-btn hidden">Open Web</button>
+          <button type="button" id="auto-cancel-btn" class="link-btn">Stay &amp; choose</button>
+        </div>
+      </div>
+      <div class="progress-track" id="countdown-track">
+        <div class="progress-fill" id="countdown-bar"></div>
+      </div>
+    </section>
+
+    <!-- Song Chooser -->
+    <article id="chooser-card" class="sheet hidden">
+      <header class="track-header">
+        <div class="cover-frame">
+          <img id="song-art" class="cover-img hidden" alt="Album cover" referrerpolicy="no-referrer" />
+          <div id="art-fallback" class="cover-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <h1 id="song-title" class="track-title">Shared Song</h1>
+          <p id="song-artist" class="track-artist">Choose where to play</p>
+        </div>
+
+        <button type="button" id="copy-share-btn" class="ghost-icon-btn" title="Copy universal link">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="9" y="9" width="11" height="11" rx="1.5"></rect>
+            <path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H16"></path>
+          </svg>
+          <span id="copy-share-label">Copy</span>
+        </button>
+      </header>
+
+      <section class="list-section" aria-label="Listen on">
+        <div id="platforms-list" class="platform-list"></div>
+      </section>
+
+      <footer class="sheet-footer">
+        <label class="default-label" for="default-player-select">Auto-open with</label>
+        <select id="default-player-select" class="default-select">
+          <option value="">Ask every time</option>
+          <option value="spotify:app">Spotify · Desktop App</option>
+          <option value="spotify:web">Spotify · Web Player</option>
+          <option value="youtubeMusic:app">YouTube Music · App</option>
+          <option value="youtubeMusic:web">YouTube Music · Web Player</option>
+          <option value="appleMusic:app">Apple Music · Desktop App</option>
+          <option value="appleMusic:web">Apple Music · Web Player</option>
+          <option value="youtube:app">YouTube · App</option>
+          <option value="youtube:web">YouTube · Web Player</option>
+        </select>
+      </footer>
+    </article>
+
+    <!-- Empty / Landing State -->
+    <article id="empty-card" class="sheet empty-sheet hidden">
+      <div class="mark-row">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="9.5" cy="12" r="5.5"></circle>
+          <circle cx="14.5" cy="12" r="5.5"></circle>
+        </svg>
+        <span class="mark-title">auxlink</span>
+      </div>
+
+      <p class="empty-copy">
+        Copy a track URL from Spotify, YouTube Music, Apple Music, or YouTube with the browser extension to create a universal link.
+      </p>
+
+      <div class="field-block">
+        <span class="field-caption">Chooser URL for extension settings</span>
+        <div class="field-row">
+          <code id="current-base-url" class="url-readout"></code>
+          <button type="button" id="copy-base-url-btn" class="btn-solid">Copy</button>
+        </div>
+      </div>
+
+      <button type="button" id="preview-demo-btn" class="btn-outline full-width">View sample track</button>
+    </article>
+  </main>
+
+  <script src="song-utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

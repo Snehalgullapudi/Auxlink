@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "auxlink — Universal Song Link Copier",
+  "version": "1.4.0",
+  "description": "Automatically converts copied song links (Spotify, YouTube Music, Apple Music, YouTube) into a universal app-chooser link.",
+  "permissions": [
+    "storage",
+    "offscreen",
+    "clipboardWrite",
+    "clipboardRead",
+    "contextMenus",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.song.link/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "auxlink",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "clipboard-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared/song-utils.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "copy-current-song": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Copy Universal Song Link for the current tab"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "web/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
